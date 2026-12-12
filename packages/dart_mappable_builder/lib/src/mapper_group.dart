@@ -139,7 +139,14 @@ class MapperElementGroup {
   }
 
   Future<T> _addMapper<T extends MapperElement>(T mapper) async {
-    targets[mapper.element] = mapper;
+    // Keep an annotated class as the lookup target for its fields. A typedef
+    // of an unannotated class still needs to provide that lookup itself.
+    if (mapper is AliasClassMapperElement &&
+        targets[mapper.element] is TargetClassMapperElement) {
+      targets[mapper.alias] = mapper;
+    } else {
+      targets[mapper.element] = mapper;
+    }
 
     if (mapper is ClassMapperElement) {
       var element = mapper;
