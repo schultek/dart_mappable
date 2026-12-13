@@ -32,6 +32,18 @@ void main() {
       );
     });
 
+    test('custom from string with separator only', () {
+      // The transform group is optional in the custom() syntax, so a style
+      // that only sets a separator (keeping the original word casing) must be
+      // parsed instead of throwing a null check error.
+      final style = CaseStyle.fromString('custom(,_)');
+      expect(style, isNotNull);
+      expect(style!.head, isNull);
+      expect(style.tail, isNull);
+      expect(style.separator, equals('_'));
+      expect(style.transform('fooBar'), equals('foo_Bar'));
+    });
+
     test('transform', () {
       expect(CaseStyle.fromString(null).transform('AaBb'), equals('AaBb'));
 

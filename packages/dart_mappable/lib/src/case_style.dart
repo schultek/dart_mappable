@@ -47,7 +47,10 @@ class CaseStyle {
         TextTransform? head, tail;
         String separator;
 
-        var transforms = match.group(1)!;
+        // The transform group is optional, so it may be absent when only a
+        // separator is given (e.g. `custom(,_)`). Treat a missing group as an
+        // empty transform, which keeps the original word casing.
+        var transforms = match.group(1) ?? '';
         if (transforms.length == 1) {
           tail = TextTransformParser.parse(transforms);
         } else if (transforms.length == 2) {
